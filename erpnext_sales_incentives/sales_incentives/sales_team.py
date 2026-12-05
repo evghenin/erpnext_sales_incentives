@@ -5,6 +5,7 @@ import frappe
 from frappe import _
 from frappe.query_builder import DocType
 from frappe.utils import flt
+from frappe.utils.nestedset import get_ancestors_of
 
 from erpnext_sales_incentives.sales_incentives.utils import get_customer_type_options
 
@@ -203,21 +204,20 @@ def apply_customer_type_rates(doc):
 	if not doc.get("customer") or not doc.get("sales_team"):
 		return
 
-	customer_type = frappe.db.get_value("Customer", doc.customer, "customer_type")
-	if not customer_type:
-		return
-
 	sales_persons = list({row.sales_person for row in doc.sales_team if row.sales_person})
 	if not sales_persons:
 		return
 
-	rates = commission_rates_for(sales_persons, customer_type)
+	customer_type = frappe.db.get_value("Customer", doc.customer, "customer_type")
+	rates = resolve_commission_rates(sales_persons, customer_type)
 	for row in doc.sales_team:
 		if row.get("sales_incentive_payout"):
 			continue
-		if row.sales_person in rates:
-			row.commission_rate = rates[row.sales_person]
-			_refresh_row_incentives(doc, row)
+		rate = rates.get(row.sales_person)
+		if rate is None:
+			continue
+		row.commission_rate = rate
+		_refresh_row_incentives(doc, row)
 
 
 def _refresh_row_incentives(doc, row):
@@ -258,27 +258,83 @@ def get_auto_assign_sales_person(user=None):
 	return rows[0]
 
 
-def commission_rates_for(sales_persons, customer_type):
-	if not sales_persons or not customer_type:
+def _has_rate(value):
+	return value is not None and value != ""
+
+
+def sales_person_rate_chain(sales_person):
+	"""Self first, then parents nearest to root."""
+	if not sales_person:
+		return []
+	return [sales_person] + get_ancestors_of("Sales Person", sales_person)
+
+
+def resolve_commission_rates(sales_persons, customer_type=None):
+	"""Resolve rates with inheritance: customer-type on self/parents, then default commission_rate."""
+	if not sales_persons:
 		return {}
 
-	rules = frappe.get_all(
-		"Sales Person Commission Rate",
-		filters={
-			"parent": ["in", sales_persons],
-			"parenttype": "Sales Person",
-			"parentfield": "commission_by_customer_type",
-			"customer_type": customer_type,
-		},
-		fields=["parent", "commission_rate"],
-	)
-	return {rule.parent: rule.commission_rate for rule in rules}
+	chains = {}
+	all_names = set()
+	for sales_person in sales_persons:
+		chain = sales_person_rate_chain(sales_person)
+		chains[sales_person] = chain
+		all_names.update(chain)
+
+	type_rates = {}
+	if customer_type and all_names:
+		for rule in frappe.get_all(
+			"Sales Person Commission Rate",
+			filters={
+				"parent": ["in", list(all_names)],
+				"parenttype": "Sales Person",
+				"parentfield": "commission_by_customer_type",
+				"customer_type": customer_type,
+			},
+			fields=["parent", "commission_rate"],
+		):
+			if _has_rate(rule.commission_rate):
+				type_rates[rule.parent] = rule.commission_rate
+
+	defaults = {
+		row.name: row.commission_rate
+		for row in frappe.get_all(
+			"Sales Person",
+			filters={"name": ["in", list(all_names)]},
+			fields=["name", "commission_rate"],
+		)
+		if _has_rate(row.commission_rate)
+	}
+
+	resolved = {}
+	for sales_person, chain in chains.items():
+		rate = None
+		if customer_type:
+			for name in chain:
+				if name in type_rates:
+					rate = type_rates[name]
+					break
+		if rate is None:
+			for name in chain:
+				if name in defaults:
+					rate = defaults[name]
+					break
+		if rate is not None:
+			resolved[sales_person] = rate
+	return resolved
+
+
+def commission_rates_for(sales_persons, customer_type):
+	"""Backward-compatible alias used by tests/callers expecting customer-type-only map."""
+	if not sales_persons or not customer_type:
+		return {}
+	return resolve_commission_rates(sales_persons, customer_type)
 
 
 def commission_rate_for(sales_person, customer_type):
-	if not sales_person or not customer_type:
+	if not sales_person:
 		return None
-	return commission_rates_for([sales_person], customer_type).get(sales_person)
+	return resolve_commission_rates([sales_person], customer_type).get(sales_person)
 
 
 @frappe.whitelist()
@@ -289,17 +345,15 @@ def get_auto_sales_person(customer=None):
 
 	customer_type = frappe.db.get_value("Customer", customer, "customer_type") if customer else None
 	rate = commission_rate_for(match.name, customer_type)
-	if rate is None:
-		rate = match.commission_rate
 	return {"name": match.name, "commission_rate": rate}
 
 
 @frappe.whitelist()
 def get_commission_rate(sales_person, customer):
-	"""Return the customer-type rate, or None when the Sales Person default should stay."""
-	if not sales_person or not customer:
+	"""Return resolved rate (self or parent group), including default commission_rate."""
+	if not sales_person:
 		return None
-	customer_type = frappe.db.get_value("Customer", customer, "customer_type")
+	customer_type = frappe.db.get_value("Customer", customer, "customer_type") if customer else None
 	return commission_rate_for(sales_person, customer_type)
 
 

@@ -13,6 +13,7 @@ from erpnext_sales_incentives.sales_incentives.sales_team import (
 	apply_sales_incentives,
 	assign_own_sales_person,
 	get_auto_assign_sales_person,
+	get_commission_rate,
 	prevent_return_against_paid_incentive,
 	validate_sales_person,
 )
@@ -137,6 +138,78 @@ class TestSalesTeamIncentives(FrappeTestCase):
 		)
 		apply_customer_type_rates(so)
 		self.assertEqual(float(so.sales_team[0].commission_rate), 12)
+
+	def test_commission_rate_inherits_from_parent_group(self):
+		parent_name = "Test Incentive Parent Group"
+		child_name = "Test Incentive Child No Rate"
+		if not frappe.db.exists("Sales Person", parent_name):
+			frappe.get_doc(
+				{
+					"doctype": "Sales Person",
+					"sales_person_name": parent_name,
+					"parent_sales_person": self.group_sales_person,
+					"is_group": 1,
+					"enabled": 1,
+					"commission_rate": 18,
+					"commission_by_customer_type": [
+						{"customer_type": "Company", "commission_rate": 22},
+					],
+				}
+			).insert()
+		else:
+			parent = frappe.get_doc("Sales Person", parent_name)
+			parent.is_group = 1
+			parent.commission_rate = 18
+			parent.set(
+				"commission_by_customer_type",
+				[{"customer_type": "Company", "commission_rate": 22}],
+			)
+			parent.save()
+
+		if not frappe.db.exists("Sales Person", child_name):
+			frappe.get_doc(
+				{
+					"doctype": "Sales Person",
+					"sales_person_name": child_name,
+					"parent_sales_person": parent_name,
+					"is_group": 0,
+					"enabled": 1,
+					"commission_rate": "",
+				}
+			).insert()
+		else:
+			child = frappe.get_doc("Sales Person", child_name)
+			child.parent_sales_person = parent_name
+			child.commission_rate = ""
+			child.set("commission_by_customer_type", [])
+			child.save()
+
+		frappe.db.set_value("Customer", "_Test Customer", "customer_type", "Company")
+		self.assertEqual(float(get_commission_rate(child_name, "_Test Customer")), 22)
+
+		frappe.db.set_value("Customer", "_Test Customer", "customer_type", "Individual")
+		self.assertEqual(float(get_commission_rate(child_name, "_Test Customer")), 18)
+
+		so = make_sales_order(
+			company=self.company,
+			do_not_submit=True,
+			customer="_Test Customer",
+			item_code="INV00001",
+			warehouse="Stores - _TC",
+			qty=1,
+			rate=100,
+		)
+		so.set("sales_team", [])
+		so.append(
+			"sales_team",
+			{
+				"sales_person": child_name,
+				"allocated_percentage": 100,
+				"commission_rate": "",
+			},
+		)
+		apply_customer_type_rates(so)
+		self.assertEqual(float(so.sales_team[0].commission_rate), 18)
 
 	def test_apply_sales_incentives_sets_rate_after_submit(self):
 		frappe.db.set_value("Customer", "_Test Customer", "customer_type", "Company")
