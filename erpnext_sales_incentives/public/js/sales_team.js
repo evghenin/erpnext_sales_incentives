@@ -77,9 +77,13 @@ erpnext_sales_incentives.lock_paid_sales_team_row = function (frm, cdt, cdn, loc
 		grid_row.toggle_editable("sales_incentive_payout", false);
 	}
 	locked_fields.forEach((fieldname) => {
-		if (grid_row.toggle_editable) {
-			grid_row.toggle_editable(fieldname, !locked);
+		if (!grid_row.toggle_editable) return;
+		// Commission Rate is system-filled only; keep it read-only in the UI.
+		if (fieldname === "commission_rate") {
+			grid_row.toggle_editable(fieldname, false);
+			return;
 		}
+		grid_row.toggle_editable(fieldname, !locked);
 	});
 
 	if (grid_row.wrapper) {

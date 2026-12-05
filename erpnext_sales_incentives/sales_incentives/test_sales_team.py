@@ -169,10 +169,10 @@ class TestSalesTeamIncentives(FrappeTestCase):
 		self.assertEqual(float(so.sales_team[0].commission_rate), 12)
 		self.assertEqual(float(so.sales_team[0].incentives), 12)
 
-	def test_commission_rate_is_editable_after_submit(self):
+	def test_commission_rate_allow_on_submit_keeps_read_only(self):
 		df = frappe.get_meta("Sales Team").get_field("commission_rate")
 		self.assertEqual(cint(df.allow_on_submit), 1)
-		self.assertEqual(cint(df.read_only), 0)
+		self.assertEqual(cint(df.read_only), 1)
 
 	def test_return_against_paid_incentive_is_blocked(self):
 		from erpnext.selling.doctype.sales_order.sales_order import make_sales_invoice

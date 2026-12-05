@@ -82,11 +82,9 @@ CUSTOM_FIELDS = {
 }
 
 
-# ERPNext marks Sales Team.commission_rate as read_only without allow_on_submit.
-# Unlock it so rates can be set (and auto-filled) after SI/SO submit.
+# Auto-filled rates must persist on Update After Submit; field stays read_only in UI.
 PROPERTY_SETTERS = (
 	("Sales Team", "commission_rate", "allow_on_submit", "1", "Check"),
-	("Sales Team", "commission_rate", "read_only", "0", "Check"),
 )
 
 
@@ -96,6 +94,9 @@ def ensure_custom_fields():
 
 
 def ensure_property_setters():
+	# Drop a prior unlock if migrate already applied read_only=0.
+	delete_property_setter("Sales Team", property="read_only", field_name="commission_rate")
+
 	for doctype, fieldname, prop, value, property_type in PROPERTY_SETTERS:
 		delete_property_setter(doctype, property=prop, field_name=fieldname)
 		make_property_setter(
