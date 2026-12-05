@@ -53,6 +53,25 @@ class TestSalesTeamIncentives(FrappeTestCase):
 			)
 			doc.save()
 
+	def test_root_sales_person_can_save_incentive_fields(self):
+		doc = frappe.get_doc("Sales Person", self.group_sales_person)
+		doc.auto_assign_own_transactions = 0
+		doc.set(
+			"commission_by_customer_type",
+			[
+				{"customer_type": "Company", "commission_rate": 3.6},
+				{"customer_type": "Individual", "commission_rate": 6},
+			],
+		)
+		# Mimic ERPNext validate assigning parent=root on an empty parent.
+		doc.parent_sales_person = self.group_sales_person
+		validate_sales_person(doc)
+		self.assertFalse(doc.parent_sales_person)
+		doc.save()
+		doc.reload()
+		self.assertEqual(len(doc.commission_by_customer_type), 2)
+		self.assertEqual(doc.auto_assign_own_transactions, 0)
+
 	def test_validate_sales_person_rejects_duplicate_customer_type(self):
 		doc = frappe.get_doc("Sales Person", self.sales_person)
 		doc.append("commission_by_customer_type", {"customer_type": "Company", "commission_rate": 8})

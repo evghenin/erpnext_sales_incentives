@@ -145,6 +145,11 @@ def field_changed(previous, current, fieldname):
 
 
 def validate_sales_person(doc, method=None):
+	# ERPNext SalesPerson.validate sets empty parent to get_root_of().
+	# On the root document that is self and triggers NestedSetRecursionError on save.
+	if doc.parent_sales_person and doc.parent_sales_person == doc.name:
+		doc.parent_sales_person = ""
+
 	allowed_types = set(get_customer_type_options())
 	seen = set()
 	for row in doc.get("commission_by_customer_type") or []:
