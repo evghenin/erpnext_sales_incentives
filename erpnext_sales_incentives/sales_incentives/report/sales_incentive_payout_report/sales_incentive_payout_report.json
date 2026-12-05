@@ -1,0 +1,33 @@
+{
+ "add_total_row": 1,
+ "apply_user_permissions": 1,
+ "creation": "2026-12-05 20:00:00",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "idx": 0,
+ "is_standard": "Yes",
+ "modified": "2026-12-05 20:00:00",
+ "modified_by": "Administrator",
+ "module": "Sales Incentives",
+ "name": "Sales Incentive Payout Report",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Sales Incentive Payout",
+ "report_name": "Sales Incentive Payout Report",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "Sales User"
+  },
+  {
+   "role": "Sales Manager"
+  },
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Accounts Manager"
+  }
+ ]
+}

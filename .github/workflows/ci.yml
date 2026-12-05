@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ruff
+        run: pip install ruff
+      - name: Ruff check
+        run: ruff check erpnext_sales_incentives
+      - name: Ruff format
+        run: ruff format --check erpnext_sales_incentives
+
+  tests:
+    runs-on: ubuntu-latest
+    needs: lint
+    # Full bench bootstrapping is heavy; enable when a reusable Frappe CI image is available.
+    if: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Placeholder
+        run: echo "Run bench --site <site> run-tests --app erpnext_sales_incentives locally or in the devcontainer."

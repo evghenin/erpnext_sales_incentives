@@ -1,0 +1,39 @@
+{
+ "chart_name": "Commission vs Payout",
+ "chart_type": "Custom",
+ "creation": "2026-12-05 20:10:00.000000",
+ "custom_options": "{\n\t\"fieldtype\": \"Currency\",\n\t\"colors\": [\"#449CF0\", \"#28A745\"]\n}",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "filters_json": "{}",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "modified": "2026-12-05 20:10:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sales Incentives",
+ "name": "Commission vs Payout",
+ "number_of_groups": 0,
+ "owner": "Administrator",
+ "roles": [
+  {
+   "role": "Sales User"
+  },
+  {
+   "role": "Sales Manager"
+  },
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Accounts Manager"
+  }
+ ],
+ "source": "Commission vs Payout",
+ "time_interval": "Monthly",
+ "timeseries": 1,
+ "timespan": "Last Year",
+ "type": "Bar",
+ "use_report_chart": 0,
+ "y_axis": []
+}

@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -43,7 +43,12 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {
+	"Sales Order": "public/js/sales_team.js",
+	"Sales Invoice": "public/js/sales_team.js",
+	"Company": "public/js/company.js",
+	"Sales Person": "public/js/sales_person.js",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -83,12 +88,13 @@ app_license = "mit"
 # ------------
 
 # before_install = "erpnext_sales_incentives.install.before_install"
-# after_install = "erpnext_sales_incentives.install.after_install"
+after_install = "erpnext_sales_incentives.install.after_install"
+after_migrate = "erpnext_sales_incentives.install.after_migrate"
 
 # Uninstallation
 # ------------
 
-# before_uninstall = "erpnext_sales_incentives.uninstall.before_uninstall"
+before_uninstall = "erpnext_sales_incentives.uninstall.before_uninstall"
 # after_uninstall = "erpnext_sales_incentives.uninstall.after_uninstall"
 
 # Integration Setup
@@ -137,13 +143,26 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Sales Order": {
+		"before_validate": "erpnext_sales_incentives.sales_incentives.sales_team.apply_sales_incentives",
+		"validate": "erpnext_sales_incentives.sales_incentives.sales_team.validate_locked_sales_team",
+		"before_update_after_submit": "erpnext_sales_incentives.sales_incentives.sales_team.validate_locked_sales_team",
+		"before_cancel": "erpnext_sales_incentives.sales_incentives.sales_team.prevent_cancel_with_sales_incentive_payout",
+	},
+	"Sales Invoice": {
+		"before_validate": "erpnext_sales_incentives.sales_incentives.sales_team.apply_sales_incentives",
+		"validate": [
+			"erpnext_sales_incentives.sales_incentives.sales_team.validate_locked_sales_team",
+			"erpnext_sales_incentives.sales_incentives.sales_team.prevent_return_against_paid_incentive",
+		],
+		"before_update_after_submit": "erpnext_sales_incentives.sales_incentives.sales_team.validate_locked_sales_team",
+		"before_cancel": "erpnext_sales_incentives.sales_incentives.sales_team.prevent_cancel_with_sales_incentive_payout",
+	},
+	"Sales Person": {
+		"validate": "erpnext_sales_incentives.sales_incentives.sales_team.validate_sales_person",
+	},
+}
 
 # Scheduled Tasks
 # ---------------
@@ -169,7 +188,7 @@ app_license = "mit"
 # Testing
 # -------
 
-# before_tests = "erpnext_sales_incentives.install.before_tests"
+before_tests = "erpnext_sales_incentives.install.before_tests"
 
 # Overriding Methods
 # ------------------------------
@@ -246,4 +265,3 @@ app_license = "mit"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-

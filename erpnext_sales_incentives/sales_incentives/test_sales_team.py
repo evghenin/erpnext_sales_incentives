@@ -1,0 +1,176 @@
+# Copyright (c) 2026, Evgheni Nemerenco and contributors
+# For license information, please see license.txt
+
+import frappe
+from erpnext.selling.doctype.sales_order.test_sales_order import make_sales_order
+from erpnext.setup.doctype.employee.test_employee import make_employee
+from frappe.tests.utils import FrappeTestCase
+
+from erpnext_sales_incentives.sales_incentives.custom_fields import ensure_custom_fields
+from erpnext_sales_incentives.sales_incentives.sales_team import (
+	apply_customer_type_rates,
+	assign_own_sales_person,
+	get_auto_assign_sales_person,
+	prevent_return_against_paid_incentive,
+	validate_sales_person,
+)
+
+
+class TestSalesTeamIncentives(FrappeTestCase):
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		ensure_custom_fields()
+		cls.company = "_Test Company"
+		cls.group_sales_person = "Sales Team"
+		cls.user = "sales.incentive.team@example.com"
+		cls.employee = make_employee(cls.user, company=cls.company)
+		cls.sales_person = "Test Incentive Team Sales Person"
+		if not frappe.db.exists("Sales Person", cls.sales_person):
+			frappe.get_doc(
+				{
+					"doctype": "Sales Person",
+					"sales_person_name": cls.sales_person,
+					"parent_sales_person": cls.group_sales_person,
+					"is_group": 0,
+					"enabled": 1,
+					"employee": cls.employee,
+					"commission_rate": 5,
+					"auto_assign_own_transactions": 1,
+					"commission_by_customer_type": [
+						{"customer_type": "Company", "commission_rate": 12},
+					],
+				}
+			).insert()
+		else:
+			doc = frappe.get_doc("Sales Person", cls.sales_person)
+			doc.auto_assign_own_transactions = 1
+			doc.employee = cls.employee
+			doc.commission_rate = 5
+			doc.set(
+				"commission_by_customer_type",
+				[{"customer_type": "Company", "commission_rate": 12}],
+			)
+			doc.save()
+
+	def test_validate_sales_person_rejects_duplicate_customer_type(self):
+		doc = frappe.get_doc("Sales Person", self.sales_person)
+		doc.append("commission_by_customer_type", {"customer_type": "Company", "commission_rate": 8})
+		self.assertRaisesRegex(frappe.ValidationError, "already used", validate_sales_person, doc)
+
+	def test_validate_sales_person_rejects_rate_out_of_range(self):
+		doc = frappe.get_doc("Sales Person", self.sales_person)
+		doc.set(
+			"commission_by_customer_type",
+			[{"customer_type": "Individual", "commission_rate": 150}],
+		)
+		self.assertRaisesRegex(frappe.ValidationError, "between 0 and 100", validate_sales_person, doc)
+
+	def test_get_auto_assign_sales_person_for_user(self):
+		frappe.set_user(self.user)
+		try:
+			match = get_auto_assign_sales_person()
+			self.assertEqual(match.name, self.sales_person)
+		finally:
+			frappe.set_user("Administrator")
+
+	def test_assign_own_sales_person_fills_empty_team(self):
+		so = make_sales_order(
+			company=self.company,
+			do_not_submit=True,
+			customer="_Test Customer",
+			item_code="INV00001",
+			warehouse="Stores - _TC",
+			qty=1,
+			rate=100,
+		)
+		so.set("sales_team", [])
+		frappe.set_user(self.user)
+		try:
+			assign_own_sales_person(so)
+			self.assertEqual(len(so.sales_team), 1)
+			self.assertEqual(so.sales_team[0].sales_person, self.sales_person)
+			self.assertEqual(so.sales_team[0].allocated_percentage, 100)
+		finally:
+			frappe.set_user("Administrator")
+
+	def test_apply_customer_type_rates_overrides_default(self):
+		frappe.db.set_value("Customer", "_Test Customer", "customer_type", "Company")
+		so = make_sales_order(
+			company=self.company,
+			do_not_submit=True,
+			customer="_Test Customer",
+			item_code="INV00001",
+			warehouse="Stores - _TC",
+			qty=1,
+			rate=100,
+		)
+		so.set("sales_team", [])
+		so.append(
+			"sales_team",
+			{
+				"sales_person": self.sales_person,
+				"allocated_percentage": 100,
+				"commission_rate": 5,
+			},
+		)
+		apply_customer_type_rates(so)
+		self.assertEqual(float(so.sales_team[0].commission_rate), 12)
+
+	def test_return_against_paid_incentive_is_blocked(self):
+		from erpnext.selling.doctype.sales_order.sales_order import make_sales_invoice
+
+		so = make_sales_order(
+			company=self.company,
+			do_not_submit=True,
+			customer="_Test Customer",
+			item_code="INV00001",
+			warehouse="Stores - _TC",
+			qty=1,
+			rate=100,
+		)
+		so.set("sales_team", [])
+		so.save()
+		so.submit()
+
+		si = make_sales_invoice(so.name)
+		si.set("sales_team", [])
+		si.append(
+			"sales_team",
+			{
+				"sales_person": self.sales_person,
+				"allocated_percentage": 100,
+				"commission_rate": 10,
+			},
+		)
+		si.insert()
+		si.submit()
+
+		frappe.db.set_value(
+			"Sales Team",
+			si.sales_team[0].name,
+			"sales_incentive_payout",
+			"SIP-TEST-LOCK",
+			update_modified=False,
+		)
+
+		ret = frappe.copy_doc(si)
+		ret.is_return = 1
+		ret.return_against = si.name
+		for item in ret.items:
+			item.qty = -abs(item.qty)
+
+		self.assertRaisesRegex(
+			frappe.ValidationError,
+			"Cancel the payout first",
+			prevent_return_against_paid_incentive,
+			ret,
+		)
+
+		frappe.db.set_value(
+			"Sales Team",
+			si.sales_team[0].name,
+			"sales_incentive_payout",
+			None,
+			update_modified=False,
+		)

@@ -1,0 +1,147 @@
+{
+ "charts": [
+  {
+   "chart_name": "Commission vs Payout",
+   "label": "Commission vs Payout"
+  }
+ ],
+ "content": "[{\"id\":\"sipNumber1\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Unpaid Sales Commission\",\"col\":4}},{\"id\":\"sipNumber2\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Payouts This Month\",\"col\":4}},{\"id\":\"sipSpacer0\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sipChart001\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Commission vs Payout\",\"col\":12}},{\"id\":\"sipSpacer1\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sipHeader1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Setup</b></span>\",\"col\":12}},{\"id\":\"sipCard0\",\"type\":\"card\",\"data\":{\"card_name\":\"Setup\",\"col\":4}},{\"id\":\"sipSpacer2\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sipHeader2\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Reports &amp; Transactions</b></span>\",\"col\":12}},{\"id\":\"sipCard1\",\"type\":\"card\",\"data\":{\"card_name\":\"Transactions\",\"col\":4}},{\"id\":\"sipCard2\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}}]",
+ "creation": "2026-12-05 20:10:00",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "income",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Sales Incentives",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sales Person",
+   "link_count": 0,
+   "link_to": "Sales Person",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Company",
+   "link_count": 0,
+   "link_to": "Company",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Transactions",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sales Incentive Payout",
+   "link_count": 0,
+   "link_to": "Sales Incentive Payout",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Outstanding Sales Commission",
+   "link_count": 0,
+   "link_to": "Outstanding Sales Commission",
+   "link_type": "Report",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Sales Incentive Payout Report",
+   "link_count": 0,
+   "link_to": "Sales Incentive Payout Report",
+   "link_type": "Report",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Sales Person Commission Report",
+   "link_count": 0,
+   "link_to": "Sales Person Commission Report",
+   "link_type": "Report",
+   "onboard": 1,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-05 22:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sales Incentives",
+ "name": "Sales Incentives",
+ "number_cards": [
+  {
+   "label": "Unpaid Sales Commission",
+   "number_card_name": "Unpaid Sales Commission"
+  },
+  {
+   "label": "Payouts This Month",
+   "number_card_name": "Payouts This Month"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "Sales User"
+  },
+  {
+   "role": "Sales Manager"
+  },
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Accounts Manager"
+  }
+ ],
+ "sequence_id": 25.0,
+ "shortcuts": [],
+ "title": "Sales Incentives"
+}

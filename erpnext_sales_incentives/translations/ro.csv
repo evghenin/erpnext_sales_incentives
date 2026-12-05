@@ -1,0 +1,118 @@
+Account {0} is Receivable. Only Payable accounts are supported for Employee party booking.,Contul {0} este de tip Creanțe. Pentru înregistrarea părții Angajat sunt acceptate doar conturile de tip Datorii.
+Accounts,Conturi
+Add at least one Sales Invoice.,Adăugați cel puțin o factură de vânzare.
+Add Selected,Adaugă selectatele
+Amended From,Modificat din
+Auto Assign 100% on Own Orders and Invoices,Atribuire automată 100% pe comenzile și facturile proprii
+Cannot cancel {0} {1} because Sales Team rows are linked to Sales Incentive Payout {2}. Cancel the payout first.,"Nu puteți anula {0} {1}, deoarece rândurile Sales Team sunt legate de plata de incentive {2}. Anulați mai întâi plata."
+Commission,Comision
+Commission Accrued (SI),Comision acumulat (SI)
+Commission Base Amount,Baza de comision
+Commission by Customer Type,Comision după tipul de client
+Commission Paid (SIP),Comision plătit (SIP)
+Commission Rate,Rata comisionului
+Commission Rate %,Rata comisionului %
+Commission Rate for Customer Type {0} must be between 0 and 100.,Rata comisionului pentru tipul de client {0} trebuie să fie între 0 și 100.
+Commission vs Payout,Comision vs plăți
+Company,Companie
+Company is required.,Compania este obligatorie.
+Contribution %,Contribuție %
+Credit account for sales incentive Journal Entry. Must be an Asset account.,Contul de credit pentru nota contabilă a incentivelor de vânzări. Trebuie să fie un cont de Active.
+Currency,Valută
+Customer,Client
+Customer Type,Tip client
+Customer Type {0} is already used in Commission by Customer Type.,Tipul de client {0} este deja folosit în «Comision după tipul de client».
+Date From,Data de la
+Date To,Data până la
+Debit account for sales incentive Journal Entry. Must be an Expense account.,Contul de debit pentru nota contabilă a incentivelor de vânzări. Trebuie să fie un cont de Cheltuieli.
+Document Type,Tip document
+Employee,Angajat
+From Date,De la data
+From Date cannot be after To Date.,Data de început nu poate fi după data de sfârșit.
+Get Sales Invoices,Preia facturile de vânzare
+Group By,Grupează după
+Group By must be blank or Sales Person.,«Grupează după» trebuie să fie gol sau «Agent de vânzări».
+Incentive Amount,Sumă incentive
+Individual,Persoană fizică
+Journal Entry,Notă contabilă
+Journal Entry {0} is already linked to this payout.,Nota contabilă {0} este deja legată de această plată.
+Loading...,Se încarcă...
+More than one Sales Person is set to auto-assign for user {0}: {1}.,Pentru utilizatorul {0} sunt setați mai mulți agenți de vânzări pentru atribuire automată: {1}.
+No available invoices found.,Nu s-au găsit facturi disponibile.
+No Data,Nu există date
+No invoices are available to add.,Nu există facturi de adăugat.
+"Overrides Sales Person Commission Rate for a customer of this type. When no row matches, the Sales Person Commission Rate is used.","Suprascrie rata de comision a agentului de vânzări pentru un client de acest tip. Dacă niciun rând nu se potrivește, se folosește rata agentului de vânzări."
+Partnership,Parteneriat
+Posting Date,Data înregistrării
+References,Referințe
+Refresh Amounts,Actualizează sumele
+Refresh Amounts is only allowed for draft payouts.,Actualizarea sumelor este permisă doar pentru plățile în ciornă.
+Refreshing amounts...,Se actualizează sumele...
+Reports,Rapoarte
+Reports & Masters,Rapoarte și nomenclatoare
+Row {0}: amounts on Sales Invoice {1} no longer match this payout. Use Refresh Amounts or fix the reference document. {2},Rândul {0}: sumele din factura de vânzare {1} nu mai coincid cu această plată. Folosiți «Actualizează sumele» sau corectați documentul de referință. {2}
+Row {0}: Sales Invoice is required.,Rândul {0}: factura de vânzare este obligatorie.
+Row {0}: Sales Invoice {1} for Sales Person {2} is already linked to Sales Incentive Payout {3}.,Rândul {0}: factura de vânzare {1} pentru agentul de vânzări {2} este deja legată de plata de incentive {3}.
+Row {0}: Sales Invoice {1} has no incentive amount for Sales Person {2}.,Rândul {0}: factura de vânzare {1} nu are sumă de incentive pentru agentul de vânzări {2}.
+Row {0}: Sales Invoice {1} is already linked to another payout for Sales Person {2}.,Rândul {0}: factura de vânzare {1} este deja legată de o altă plată pentru agentul de vânzări {2}.
+Sales Incentive Defaults,Valori implicite pentru incentive de vânzări
+Sales Incentive Payout,Plată incentive de vânzări
+Sales Incentive Payout is allowed only for a Sales Person with Is Group unchecked.,Plata de incentive de vânzări este permisă doar pentru un agent de vânzări fără bifa «Este grup».
+Sales Incentive Payout Reference,Referință plată incentive de vânzări
+Sales Incentive Payout Report,Raport plăți incentive de vânzări
+Sales incentive payout {0} for {1},Plată incentive de vânzări {0} pentru {1}
+Sales Incentive Source Account,Cont sursă incentive de vânzări
+Sales Incentive Target Account,Cont țintă incentive de vânzări
+Sales Incentives,Incentive de vânzări
+Sales Invoice,Factură de vânzare
+Sales Invoice {0} does not include Sales Person {1}.,Factura de vânzare {0} nu include agentul de vânzări {1}.
+Sales Invoice {0} has more than one Sales Team row for Sales Person {1}.,Factura de vânzare {0} are mai mult de un rând Sales Team pentru agentul de vânzări {1}.
+"Sales Invoice {0} is not submitted, is a return, belongs to another company, or does not include Sales Person {1}.","Factura de vânzare {0} nu este înregistrată, este retur, aparține altei companii sau nu include agentul de vânzări {1}."
+Sales Person,Agent de vânzări
+Sales Person Commission Rate,Rata comisionului agentului de vânzări
+Sales Person Commission Report,Raport comisioane agenți de vânzări
+Sales Person is required.,Agentul de vânzări este obligatoriu.
+Sales Person {0} does not exist.,Agentul de vânzări {0} nu există.
+Sales Person {0} is disabled.,Agentul de vânzări {0} este dezactivat.
+Sales Person {0} must be linked to an Employee because account {1} requires party details.,"Agentul de vânzări {0} trebuie legat de un angajat, deoarece contul {1} necesită detalii despre parte."
+Sales Team row for {0} is linked to Sales Incentive Payout {1} and cannot be edited.,Rândul Sales Team pentru {0} este legat de plata de incentive {1} și nu poate fi editat.
+Sales Team row for {0} is linked to Sales Incentive Payout {1} and cannot be removed.,Rândul Sales Team pentru {0} este legat de plata de incentive {1} și nu poate fi eliminat.
+Select a Sales Person first.,Selectați mai întâi un agent de vânzări.
+Select an enabled Sales Person with Is Group unchecked.,"Selectați un agent de vânzări activ, fără bifa «Este grup»."
+Select at least one Sales Invoice.,Selectați cel puțin o factură de vânzare.
+Series,Serie
+Source Account,Cont sursă
+Target Account,Cont țintă
+To Date,Până la data
+Total Incentive Amount,Sumă totală incentive
+Total Incentive Amount must be greater than zero.,Suma totală a incentivelor trebuie să fie mai mare decât zero.
+Totals,Totaluri
+Transactions,Tranzacții
+"When this user's Employee account creates a Sales Order or Sales Invoice and Sales Team is empty, add this Sales Person with 100% contribution.","Când angajatul acestui utilizator creează o comandă sau o factură de vânzare și Sales Team este gol, adaugă acest agent de vânzări cu contribuție 100%."
+{0} is required. Set it on the payout or configure Sales Incentive Defaults on Company.,{0} este obligatoriu. Setați-l pe plată sau configurați valorile implicite pentru incentive de vânzări pe Companie.
+{0} or {1} are the only allowed options.,Singurele opțiuni permise sunt {0} sau {1}.
+"{0} {1} belongs to company {2}, but payout company is {3}.","{0} {1} aparține companiei {2}, dar compania plății este {3}."
+{0} {1} cannot be a group account.,{0} {1} nu poate fi un cont de grup.
+{0} {1} does not exist.,{0} {1} nu există.
+{0} {1} must be a {2} account.,{0} {1} trebuie să fie un cont de tip {2}.
+"{0}: expected {1}, found {2}","{0}: așteptat {1}, găsit {2}"
+Accrued,Acumulat
+Cannot create a return against Sales Invoice {0} because Sales Team incentives are linked to Sales Incentive Payout {1}. Cancel the payout first.,Nu se poate crea o returare pentru factura {0} deoarece incentivele Sales Team sunt legate de plata {1}. Anulați mai întâi plata.
+Create Payment Entry,Creează înregistrare de plată
+Create Payment Entry is only available when Source Account is a Payable account (Employee liability). Current Source Account type is {0}.,Crearea înregistrării de plată este disponibilă doar când Contul sursă este Payable (datorie angajat). Tipul curent este {0}.
+Customer Type {0} is not a valid Customer Type. Allowed values: {1}.,Tipul de client {0} nu este valid. Valori permise: {1}.
+Group By,Grupează după
+Is Return,Este retur
+Outstanding,Restant
+Outstanding Sales Commission,Comision de vânzări restant
+Paid,Plătit
+Paid From (Bank/Cash),Plătit din (Bancă/Numerar)
+Payment Entry,Înregistrare de plată
+Payment Entry {0} is already linked to this payout.,Înregistrarea de plată {0} este deja legată de această plată.
+Payment Entry can only be created for a submitted payout.,Înregistrarea de plată poate fi creată doar pentru o plată validată.
+Payment against Sales Incentive Payout {0},Plată pentru Sales Incentive Payout {0}
+Payout Status,Status plată
+Payouts This Month,Plăți luna aceasta
+Setup,Configurare
+Unpaid,Neplătit
+Unpaid Sales Commission,Comision de vânzări neplătit

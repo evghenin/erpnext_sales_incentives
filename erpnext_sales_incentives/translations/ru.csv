@@ -1,0 +1,122 @@
+Account {0} is Receivable. Only Payable accounts are supported for Employee party booking.,Счёт {0} — дебиторский. Для привязки стороны «Сотрудник» поддерживаются только кредиторские счета.
+Accounts,Счета
+Add at least one Sales Invoice.,Добавьте хотя бы один счёт покупателя.
+Add Selected,Добавить выбранные
+Amended From,Исправлено из
+Auto Assign 100% on Own Orders and Invoices,Автоназначение 100% на собственные заказы и счета
+Cannot cancel {0} {1} because Sales Team rows are linked to Sales Incentive Payout {2}. Cancel the payout first.,Нельзя отменить {0} {1}: строки Sales Team связаны с выплатой стимулов {2}. Сначала отмените выплату.
+Commission,Комиссия
+Commission Accrued (SI),Начисленная комиссия (SI)
+Commission Base Amount,База для комиссии
+Commission by Customer Type,Комиссия по типу клиента
+Commission Paid (SIP),Выплаченная комиссия (SIP)
+Commission Rate,Ставка комиссии
+Commission Rate %,Ставка комиссии %
+Commission Rate for Customer Type {0} must be between 0 and 100.,Ставка комиссии для типа клиента {0} должна быть от 0 до 100.
+Commission vs Payout,Комиссия и выплаты
+Company,Компания
+Company is required.,Необходимо указать компанию.
+Contribution %,Доля участия %
+Credit account for sales incentive Journal Entry. Must be an Asset account.,Кредитовый счёт для проводки по стимулам продаж. Должен быть счётом активов.
+Currency,Валюта
+Customer,Клиент
+Customer Type,Тип клиента
+Customer Type {0} is already used in Commission by Customer Type.,Тип клиента {0} уже используется в «Комиссия по типу клиента».
+Date From,Дата с
+Date To,Дата по
+Debit account for sales incentive Journal Entry. Must be an Expense account.,Дебетовый счёт для проводки по стимулам продаж. Должен быть счётом расходов.
+Document Type,Тип документа
+Employee,Сотрудник
+From Date,С даты
+From Date cannot be after To Date.,Дата «с» не может быть позже даты «по».
+Get Sales Invoices,Получить счета покупателя
+Group By,Группировать по
+Group By must be blank or Sales Person.,«Группировать по» должно быть пустым или «Торговый представитель».
+Incentive Amount,Сумма стимула
+Individual,Физическое лицо
+Journal Entry,Бухгалтерская проводка
+Journal Entry {0} is already linked to this payout.,Бухгалтерская проводка {0} уже связана с этой выплатой.
+Loading...,Загрузка...
+More than one Sales Person is set to auto-assign for user {0}: {1}.,Для пользователя {0} настроено автоназначение более чем одного торгового представителя: {1}.
+No available invoices found.,Доступные счета не найдены.
+No Data,Нет данных
+No invoices are available to add.,Нет счетов для добавления.
+"Overrides Sales Person Commission Rate for a customer of this type. When no row matches, the Sales Person Commission Rate is used.","Переопределяет ставку комиссии торгового представителя для клиента этого типа. Если подходящей строки нет, используется ставка торгового представителя."
+Partnership,Партнёрство
+Posting Date,Дата проводки
+References,Документы-основания
+Refresh Amounts,Обновить суммы
+Refresh Amounts is only allowed for draft payouts.,Обновление сумм доступно только для черновиков выплат.
+Refreshing amounts...,Обновление сумм...
+Reports,Отчёты
+Reports & Masters,Отчёты и справочники
+Row {0}: amounts on Sales Invoice {1} no longer match this payout. Use Refresh Amounts or fix the reference document. {2},Строка {0}: суммы в счёте покупателя {1} больше не совпадают с этой выплатой. Используйте «Обновить суммы» или исправьте исходный документ. {2}
+Row {0}: Sales Invoice is required.,Строка {0}: необходимо указать счёт покупателя.
+Row {0}: Sales Invoice {1} for Sales Person {2} is already linked to Sales Incentive Payout {3}.,Строка {0}: счёт покупателя {1} для торгового представителя {2} уже связан с выплатой стимулов {3}.
+Row {0}: Sales Invoice {1} has no incentive amount for Sales Person {2}.,Строка {0}: в счёте покупателя {1} нет суммы стимула для торгового представителя {2}.
+Row {0}: Sales Invoice {1} is already linked to another payout for Sales Person {2}.,Строка {0}: счёт покупателя {1} уже связан с другой выплатой для торгового представителя {2}.
+Sales Incentive Defaults,Значения по умолчанию для стимулов продаж
+Sales Incentive Payout,Выплата стимулов продаж
+Sales Incentive Payout is allowed only for a Sales Person with Is Group unchecked.,Выплата стимулов продаж разрешена только для торгового представителя без признака «Группа».
+Sales Incentive Payout Reference,Строка выплаты стимулов продаж
+Sales Incentive Payout Report,Отчёт по выплатам стимулов продаж
+Sales incentive payout {0} for {1},Выплата стимулов продаж {0} для {1}
+Sales Incentive Source Account,Исходный счёт стимулов продаж
+Sales Incentive Target Account,Целевой счёт стимулов продаж
+Sales Incentives,Стимулы продаж
+Sales Invoice,Счёт покупателя
+Sales Invoice {0} does not include Sales Person {1}.,В счёте покупателя {0} нет торгового представителя {1}.
+Sales Invoice {0} has more than one Sales Team row for Sales Person {1}.,В счёте покупателя {0} более одной строки Sales Team для торгового представителя {1}.
+"Sales Invoice {0} is not submitted, is a return, belongs to another company, or does not include Sales Person {1}.","Счёт покупателя {0} не проведён, является возвратом, относится к другой компании или не включает торгового представителя {1}."
+Sales Person,Торговый представитель
+Sales Person Commission Rate,Ставка комиссии торгового представителя
+Sales Person Commission Report,Отчёт по комиссиям торговых представителей
+Sales Person is required.,Необходимо указать торгового представителя.
+Sales Person {0} does not exist.,Торговый представитель {0} не существует.
+Sales Person {0} is disabled.,Торговый представитель {0} отключён.
+Sales Person {0} must be linked to an Employee because account {1} requires party details.,"Торговый представитель {0} должен быть связан с сотрудником, так как счёт {1} требует указания стороны."
+Sales Team row for {0} is linked to Sales Incentive Payout {1} and cannot be edited.,Строка Sales Team для {0} связана с выплатой стимулов {1} и не может быть изменена.
+Sales Team row for {0} is linked to Sales Incentive Payout {1} and cannot be removed.,Строка Sales Team для {0} связана с выплатой стимулов {1} и не может быть удалена.
+Select a Sales Person first.,Сначала выберите торгового представителя.
+Select an enabled Sales Person with Is Group unchecked.,Выберите включённого торгового представителя без признака «Группа».
+Select at least one Sales Invoice.,Выберите хотя бы один счёт покупателя.
+Series,Серия
+Source Account,Исходный счёт
+Target Account,Целевой счёт
+To Date,По дату
+Total Incentive Amount,Итоговая сумма стимулов
+Total Incentive Amount must be greater than zero.,Итоговая сумма стимулов должна быть больше нуля.
+Totals,Итоги
+Transactions,Операции
+"When this user's Employee account creates a Sales Order or Sales Invoice and Sales Team is empty, add this Sales Person with 100% contribution.","Если сотрудник этого пользователя создаёт заказ или счёт покупателя и Sales Team пуст, добавить этого торгового представителя с долей 100%."
+{0} is required. Set it on the payout or configure Sales Incentive Defaults on Company.,{0} обязателен. Укажите его в выплате или настройте значения по умолчанию для стимулов продаж в карточке компании.
+{0} or {1} are the only allowed options.,Допустимы только варианты {0} или {1}.
+"{0} {1} belongs to company {2}, but payout company is {3}.","{0} {1} принадлежит компании {2}, а компания выплаты — {3}."
+{0} {1} cannot be a group account.,{0} {1} не может быть групповым счётом.
+{0} {1} does not exist.,{0} {1} не существует.
+{0} {1} must be a {2} account.,{0} {1} должен быть счётом типа {2}.
+"{0}: expected {1}, found {2}","{0}: ожидалось {1}, найдено {2}"
+Accrued,Начислено
+Cannot create a return against Sales Invoice {0} because Sales Team incentives are linked to Sales Incentive Payout {1}. Cancel the payout first.,Нельзя создать возврат по счёту {0}: стимулы Sales Team связаны с выплатой {1}. Сначала отмените выплату.
+Create Payment Entry,Создать платёж
+Create Payment Entry is only available when Source Account is a Payable account (Employee liability). Current Source Account type is {0}.,Создание платежа доступно только если исходный счёт — кредиторский (обязательство перед сотрудником). Текущий тип счёта: {0}.
+Customer Type {0} is not a valid Customer Type. Allowed values: {1}.,Тип клиента {0} недопустим. Допустимые значения: {1}.
+Draft payouts do not reserve invoices; claim happens on submit.,Черновики не резервируют счета; закрепление происходит при отправке.
+Group By,Группировать по
+Is Return,Возврат
+"Optional bank/cash payment that clears the Employee Payable booked by the Journal Entry.","Необязательный банковский/кассовый платёж, закрывающий кредиторскую задолженность сотрудника из журнальной проводки."
+Outstanding,К выплате
+Outstanding Sales Commission,Невыплаченная комиссия
+Paid,Выплачено
+Paid From (Bank/Cash),Оплата с (банк/касса)
+Payment Entry,Платёж
+Payment Entry {0} is already linked to this payout.,Платёж {0} уже связан с этой выплатой.
+Payment Entry can only be created for a submitted payout.,Платёж можно создать только для отправленной выплаты.
+Payment against Sales Incentive Payout {0},Оплата по выплате стимулов {0}
+Payout Status,Статус выплаты
+Payouts This Month,Выплаты за месяц
+Reports & Masters,Отчёты и справочники
+Reports & Transactions,Отчёты и операции
+Setup,Настройка
+Unpaid,Не выплачено
+Unpaid Sales Commission,Невыплаченная комиссия

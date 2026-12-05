@@ -1,32 +1,59 @@
 ### Sales Incentives
 
-Extends sales incentives for the sales team
+**Version 1.0**
+
+Extends ERPNext sales commissions with customer-type rates, auto-assignment on Sales Order / Sales Invoice, and a formal **Sales Incentive Payout** workflow with accounting.
+
+### Features
+
+- **Commission by Customer Type** on Sales Person (options stay in sync with Customer Type)
+- **Auto-assign** the logged-in sales person at 100% when Sales Team is empty
+- **Sales Incentive Payout** — pay accrued Sales Invoice incentives, lock Sales Team rows, post a Journal Entry
+- Optional **Payment Entry** when Source Account is Employee Payable
+- Reports: Outstanding Sales Commission, Sales Person Commission (with payout status), Payout Report
+- Workspace chart: Commission Accrued vs Paid (returns net into accrued)
+
+### Accounting setup
+
+On **Company → Sales Incentive Defaults**:
+
+| Field | Root type | Role |
+|-------|-----------|------|
+| Source Account | Asset | Credited on payout (cash/bank, or Employee Payable) |
+| Target Account | Expense | Debited on payout (incentive expense) |
+
+Typical flows:
+
+1. **Expense + Asset (cash/bank)** — Journal Entry is the settlement.
+2. **Expense + Payable (Employee)** — Journal Entry accrues liability; use **Create Payment Entry** on the payout to clear it via bank/cash.
+
+### Operational workflow
+
+1. Configure Sales Person rates and Company accounts.
+2. Create / submit Sales Invoices with Sales Team incentives.
+3. Open **Sales Incentive Payout**, pick invoices (**Get Sales Invoices** only lists unpaid rows with incentives &gt; 0).
+4. Draft payouts do **not** reserve invoices; claim happens on submit.
+5. Submit creates Journal Entry and locks Sales Team contribution fields.
+6. Credit notes against paid invoices are blocked until the payout is cancelled.
 
 ### Installation
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
-
 ```bash
 cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch develop
+bench get-app $URL_OF_THIS_REPO --branch main
 bench install-app erpnext_sales_incentives
 ```
 
 ### Contributing
 
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+This app uses `pre-commit` for code formatting and linting:
 
 ```bash
 cd apps/erpnext_sales_incentives
 pre-commit install
 ```
 
-Pre-commit is configured to use the following tools for checking and formatting your code:
-
-- ruff
-- eslint
-- prettier
-- pyupgrade
+Tools: ruff, eslint, prettier, pyupgrade.
 
 ### License
 
