@@ -5,10 +5,12 @@ import frappe
 from erpnext.selling.doctype.sales_order.test_sales_order import make_sales_order
 from erpnext.setup.doctype.employee.test_employee import make_employee
 from frappe.tests.utils import FrappeTestCase
+from frappe.utils import cint
 
 from erpnext_sales_incentives.sales_incentives.custom_fields import ensure_custom_fields
 from erpnext_sales_incentives.sales_incentives.sales_team import (
 	apply_customer_type_rates,
+	apply_sales_incentives,
 	assign_own_sales_person,
 	get_auto_assign_sales_person,
 	prevent_return_against_paid_incentive,
@@ -135,6 +137,42 @@ class TestSalesTeamIncentives(FrappeTestCase):
 		)
 		apply_customer_type_rates(so)
 		self.assertEqual(float(so.sales_team[0].commission_rate), 12)
+
+	def test_apply_sales_incentives_sets_rate_after_submit(self):
+		frappe.db.set_value("Customer", "_Test Customer", "customer_type", "Company")
+		so = make_sales_order(
+			company=self.company,
+			do_not_submit=True,
+			customer="_Test Customer",
+			item_code="INV00001",
+			warehouse="Stores - _TC",
+			qty=1,
+			rate=100,
+		)
+		so.set("sales_team", [])
+		so.append(
+			"sales_team",
+			{
+				"sales_person": self.sales_person,
+				"allocated_percentage": 100,
+				"commission_rate": 5,
+				"allocated_amount": 100,
+			},
+		)
+		so.save()
+		so.submit()
+
+		so.sales_team[0].commission_rate = 0
+		so.sales_team[0].incentives = 0
+		apply_sales_incentives(so)
+
+		self.assertEqual(float(so.sales_team[0].commission_rate), 12)
+		self.assertEqual(float(so.sales_team[0].incentives), 12)
+
+	def test_commission_rate_is_editable_after_submit(self):
+		df = frappe.get_meta("Sales Team").get_field("commission_rate")
+		self.assertEqual(cint(df.allow_on_submit), 1)
+		self.assertEqual(cint(df.read_only), 0)
 
 	def test_return_against_paid_incentive_is_blocked(self):
 		from erpnext.selling.doctype.sales_order.sales_order import make_sales_invoice

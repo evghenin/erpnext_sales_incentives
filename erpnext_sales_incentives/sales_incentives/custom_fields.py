@@ -1,7 +1,12 @@
 # Copyright (c) 2026, Evgheni Nemerenco and contributors
 # For license information, please see license.txt
 
+import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+from frappe.custom.doctype.property_setter.property_setter import (
+	delete_property_setter,
+	make_property_setter,
+)
 
 CUSTOM_FIELDS = {
 	"Sales Person": [
@@ -77,5 +82,28 @@ CUSTOM_FIELDS = {
 }
 
 
+# ERPNext marks Sales Team.commission_rate as read_only without allow_on_submit.
+# Unlock it so rates can be set (and auto-filled) after SI/SO submit.
+PROPERTY_SETTERS = (
+	("Sales Team", "commission_rate", "allow_on_submit", "1", "Check"),
+	("Sales Team", "commission_rate", "read_only", "0", "Check"),
+)
+
+
 def ensure_custom_fields():
 	create_custom_fields(CUSTOM_FIELDS, ignore_validate=True, update=True)
+	ensure_property_setters()
+
+
+def ensure_property_setters():
+	for doctype, fieldname, prop, value, property_type in PROPERTY_SETTERS:
+		delete_property_setter(doctype, property=prop, field_name=fieldname)
+		make_property_setter(
+			doctype,
+			fieldname,
+			prop,
+			value,
+			property_type,
+			validate_fields_for_doctype=False,
+		)
+	frappe.clear_cache(doctype="Sales Team")

@@ -21,12 +21,16 @@ def apply_sales_incentives(doc, method=None):
 	"""Fill an empty sales team and apply customer-type commission rates.
 
 	ERPNext still calculates allocated_amount and incentives in
-	calculate_contribution. This only sets the inputs that calculation reads.
+	calculate_contribution on draft save/submit. After submit this still sets
+	commission_rate (and incentives when allocated_amount is present).
 	"""
-	if doc.docstatus != 0 or doc.get("is_return"):
+	if doc.get("is_return"):
 		return
 
-	assign_own_sales_person(doc)
+	# Auto-assign only on draft; rates apply on draft and update-after-submit.
+	if doc.docstatus == 0:
+		assign_own_sales_person(doc)
+
 	apply_customer_type_rates(doc)
 
 
@@ -213,6 +217,15 @@ def apply_customer_type_rates(doc):
 			continue
 		if row.sales_person in rates:
 			row.commission_rate = rates[row.sales_person]
+			_refresh_row_incentives(doc, row)
+
+
+def _refresh_row_incentives(doc, row):
+	"""Recalculate incentives when rate changes (needed after submit; validate skips this)."""
+	if not row.get("allocated_amount") or row.commission_rate in (None, ""):
+		return
+	precision = doc.precision("incentives", row) if hasattr(doc, "precision") else None
+	row.incentives = flt(flt(row.allocated_amount) * flt(row.commission_rate) / 100.0, precision)
 
 
 def get_auto_assign_sales_person(user=None):

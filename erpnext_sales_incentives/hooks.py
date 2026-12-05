@@ -147,7 +147,10 @@ doc_events = {
 	"Sales Order": {
 		"before_validate": "erpnext_sales_incentives.sales_incentives.sales_team.apply_sales_incentives",
 		"validate": "erpnext_sales_incentives.sales_incentives.sales_team.validate_locked_sales_team",
-		"before_update_after_submit": "erpnext_sales_incentives.sales_incentives.sales_team.validate_locked_sales_team",
+		"before_update_after_submit": [
+			"erpnext_sales_incentives.sales_incentives.sales_team.apply_sales_incentives",
+			"erpnext_sales_incentives.sales_incentives.sales_team.validate_locked_sales_team",
+		],
 		"before_cancel": "erpnext_sales_incentives.sales_incentives.sales_team.prevent_cancel_with_sales_incentive_payout",
 	},
 	"Sales Invoice": {
@@ -156,7 +159,10 @@ doc_events = {
 			"erpnext_sales_incentives.sales_incentives.sales_team.validate_locked_sales_team",
 			"erpnext_sales_incentives.sales_incentives.sales_team.prevent_return_against_paid_incentive",
 		],
-		"before_update_after_submit": "erpnext_sales_incentives.sales_incentives.sales_team.validate_locked_sales_team",
+		"before_update_after_submit": [
+			"erpnext_sales_incentives.sales_incentives.sales_team.apply_sales_incentives",
+			"erpnext_sales_incentives.sales_incentives.sales_team.validate_locked_sales_team",
+		],
 		"before_cancel": "erpnext_sales_incentives.sales_incentives.sales_team.prevent_cancel_with_sales_incentive_payout",
 	},
 	"Sales Person": {

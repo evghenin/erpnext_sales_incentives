@@ -140,7 +140,7 @@ erpnext_sales_incentives.set_commission_rate = function (frm, cdt, cdn) {
 		!row.sales_person ||
 		row.sales_incentive_payout ||
 		!frm.doc.customer ||
-		frm.doc.docstatus !== 0 ||
+		frm.doc.docstatus === 2 ||
 		frm.doc.is_return
 	) {
 		return;
