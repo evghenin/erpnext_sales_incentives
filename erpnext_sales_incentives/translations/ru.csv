@@ -83,6 +83,7 @@ Select at least one Sales Invoice.,Выберите хотя бы один сч�
 Series,Серия
 Source Account,Исходный счёт
 Target Account,Целевой счёт
+This is a root sales person. Sales Incentive fields can still be edited.,Это корневой Sales Person. Поля Sales Incentive по-прежнему можно редактировать.
 To Date,По дату
 Total Incentive Amount,Итоговая сумма стимулов
 Total Incentive Amount must be greater than zero.,Итоговая сумма стимулов должна быть больше нуля.

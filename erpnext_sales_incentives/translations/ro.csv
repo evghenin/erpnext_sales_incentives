@@ -83,6 +83,7 @@ Select at least one Sales Invoice.,Selectați cel puțin o factură de vânzare.
 Series,Serie
 Source Account,Cont sursă
 Target Account,Cont țintă
+This is a root sales person. Sales Incentive fields can still be edited.,Acesta este Sales Person rădăcină. Câmpurile Sales Incentive pot fi editate în continuare.
 To Date,Până la data
 Total Incentive Amount,Sumă totală incentive
 Total Incentive Amount must be greater than zero.,Suma totală a incentivelor trebuie să fie mai mare decât zero.
