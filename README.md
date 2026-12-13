@@ -1,6 +1,6 @@
 ### Sales Incentives
 
-**Version 1.0**
+**Version 1.1**
 
 Extends ERPNext sales commissions with customer-type rates, auto-assignment on Sales Order / Sales Invoice, and a formal **Sales Incentive Payout** workflow with accounting.
 
@@ -12,6 +12,15 @@ Extends ERPNext sales commissions with customer-type rates, auto-assignment on S
 - Optional **Payment Entry** when Source Account is Employee Payable
 - Reports: Outstanding Sales Commission, Sales Person Commission (with payout status), Payout Report
 - Workspace chart: Commission Accrued vs Paid (returns net into accrued)
+
+### POSNext compatibility
+
+This app works with or without **POSNext** (`pos_next`).
+
+- If POSNext is installed, Sales Invoice keeps POSNext customizations and still applies Commission by Customer Type after POS contribution is calculated.
+- If POSNext is not installed, Sales Invoice uses the standard ERPNext class. The rest of this app is unchanged.
+
+POSNext is optional. The site and this app do not require it.
 
 ### Accounting setup
 

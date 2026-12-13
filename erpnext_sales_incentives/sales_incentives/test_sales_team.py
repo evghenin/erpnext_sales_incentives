@@ -242,6 +242,86 @@ class TestSalesTeamIncentives(FrappeTestCase):
 		self.assertEqual(float(so.sales_team[0].commission_rate), 12)
 		self.assertEqual(float(so.sales_team[0].incentives), 12)
 
+	def test_sales_invoice_override_works_without_pos_next(self):
+		from unittest.mock import patch
+
+		from erpnext.accounts.doctype.sales_invoice.sales_invoice import (
+			SalesInvoice as ERPNextSalesInvoice,
+		)
+
+		from erpnext_sales_incentives.overrides import sales_invoice as override
+
+		with patch.object(
+			override.frappe,
+			"get_installed_apps",
+			return_value=["frappe", "erpnext", "erpnext_sales_incentives"],
+		):
+			self.assertIs(override.get_sales_invoice_base(), ERPNextSalesInvoice)
+
+	def test_sales_invoice_override_keeps_pos_next_when_installed(self):
+		from erpnext.accounts.doctype.sales_invoice.sales_invoice import (
+			SalesInvoice as ERPNextSalesInvoice,
+		)
+		from frappe.model.base_document import get_controller
+
+		controller = get_controller("Sales Invoice")
+		self.assertTrue(issubclass(controller, ERPNextSalesInvoice))
+		if "pos_next" in frappe.get_installed_apps():
+			from pos_next.overrides.sales_invoice import CustomSalesInvoice
+
+			self.assertTrue(issubclass(controller, CustomSalesInvoice))
+
+	def test_pos_invoice_uses_customer_type_rate_when_building_sales_team(self):
+		from erpnext.selling.doctype.sales_order.sales_order import make_sales_invoice
+		from frappe.utils import flt
+
+		frappe.db.set_value("Customer", "_Test Customer", "customer_type", "Company")
+		so = make_sales_order(
+			company=self.company,
+			do_not_submit=True,
+			customer="_Test Customer",
+			item_code="INV00001",
+			warehouse="Stores - _TC",
+			qty=1,
+			rate=100,
+		)
+		so.set("sales_team", [])
+		so.append(
+			"sales_team",
+			{
+				"sales_person": self.sales_person,
+				"allocated_percentage": 100,
+				"commission_rate": 5,
+			},
+		)
+		so.save()
+		so.submit()
+
+		si = make_sales_invoice(so.name)
+		si.set("sales_team", [])
+		si.append(
+			"sales_team",
+			{
+				"sales_person": self.sales_person,
+				"allocated_percentage": 100,
+				"commission_rate": 0,
+			},
+		)
+		# POS Next rebuilds sales_team from these flags during calculate_contribution.
+		si.flags.pos_invoice_level_sales_team = [
+			{"sales_person": self.sales_person, "allocated_percentage": 100}
+		]
+		si.flags.pos_commission_breakdown = {
+			"allocated_by_sp": {},
+			"incentives_by_sp": {},
+			"eligible_total": 0,
+		}
+		si.insert()
+		si.reload()
+
+		self.assertEqual(float(si.sales_team[0].commission_rate), 12)
+		self.assertEqual(flt(si.sales_team[0].incentives), 12)
+
 	def test_commission_rate_allow_on_submit_keeps_read_only(self):
 		df = frappe.get_meta("Sales Team").get_field("commission_rate")
 		self.assertEqual(cint(df.allow_on_submit), 1)

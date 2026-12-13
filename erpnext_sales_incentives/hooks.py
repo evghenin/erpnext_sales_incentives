@@ -135,9 +135,9 @@ before_uninstall = "erpnext_sales_incentives.uninstall.before_uninstall"
 # ---------------
 # Override standard doctype classes
 
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
+override_doctype_class = {
+	"Sales Invoice": "erpnext_sales_incentives.overrides.sales_invoice.SalesInvoice",
+}
 
 # Document Events
 # ---------------
